@@ -47,7 +47,7 @@
   /* En celular, el menú se cierra al elegir un apartado */
   document.querySelectorAll("nav.lateral a").forEach(function (a) { a.addEventListener("click", function () { var m = document.getElementById("menu-lateral"); if (m && m.classList.contains("abierto")) { m.classList.remove("abierto"); var b = document.querySelector(".menu-btn"); if (b) b.setAttribute("aria-expanded", "false"); } }); });
 
-  /* Comprobador: acepta ±1 en el último decimal; si el valor esperado es 0.000, acepta cualquier valor menor que 0.0005 */
+  /* Comprobador: los enteros (conteos, códigos, gl, n) deben ser exactos; con decimales acepta ±1 en el último decimal; si el valor esperado es 0.000, acepta cualquier valor menor que 0.0005; data-tol fija otra tolerancia */
   function decs(s) { var i = s.indexOf("."); return i < 0 ? 0 : s.length - i - 1; }
   function revisa(inp) {
     var esperado = inp.getAttribute("data-esperado");
@@ -58,6 +58,8 @@
     if (!isFinite(x)) { out.textContent = "Escribe solo el número, con punto decimal."; out.className = "res no"; return; }
     var ok;
     if (v === 0) ok = Math.abs(x) < 0.0005;
+    else if (inp.hasAttribute("data-tol")) ok = Math.abs(x - v) <= Number(inp.getAttribute("data-tol")) + 1e-12;
+    else if (decs(esperado) === 0) ok = Math.abs(x - v) < 1e-9;
     else { var u = Math.pow(10, -decs(esperado)); ok = Math.abs(x - v) <= u + 1e-12; }
     out.textContent = ok ? "✓ Correcto" : "✗ Revisa este valor";
     out.className = "res " + (ok ? "ok" : "no");

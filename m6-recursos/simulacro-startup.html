@@ -141,12 +141,12 @@ var Q=[
   context:'Su startup vive de conseguir usuarios. Probaron dos canales de ads durante 12 días cada uno; el canal B convirtió en promedio 0.3 puntos más y su growth lead quiere mover YA todo el presupuesto a B. Antes de firmar, miren cómo se reparten los resultados día a día.',
   hint:'Cuánto se traslapan las dos distribuciones. ¿La ventaja de B resalta sobre la variación diaria, o se pierde en ella?',
   chart:{type:'overlap',m1:4.8,m2:5.1,sd:2.6,l1:'Canal A',l2:'Canal B',unit:'% de conversión (cada punto = un día)'},
-  tags:['n = 12 días c/u','ventaja de B = +0.3 pts','[Interpretación] ilustrativo'],
+  tags:['n = 12 días c/u','ventaja de B = +0.3 pts',' ilustrativo'],
   q:'El canal B va 0.3 puntos arriba. ¿Qué hacen con el presupuesto?',
   opts:['Migrar ya todo el presupuesto al canal B','Correr una prueba antes: esa diferencia cabe dentro del ruido','Apagar el canal A de inmediato'],
   correct:1,
   why:'Las dos distribuciones se traslapan casi por completo: 0.3 puntos es minúsculo frente a la variación diaria. Migrar sin una prueba formal es apostar al ruido.',
-  src:'[Interpretación] Principio señal/ruido (Field, cap. 9); datos ilustrativos reproducibles.'},
+  src:' Principio señal/ruido (Field, cap. 9); datos ilustrativos reproducibles.'},
 
  {area:'Producto',diff:1,limit:60,title:'¿Sirvió el nuevo onboarding?',
   context:'Rediseñaron el onboarding para que la gente entienda el producto más rápido. Tomaron a los MISMOS 7 usuarios beta y midieron su puntaje de activación antes y después del cambio. Quieren saber si de verdad mueve la aguja.',
@@ -157,7 +157,7 @@ var Q=[
   opts:['t de muestras independientes','t de muestras pareadas (relacionadas)','z de dos proporciones','Correlación de Pearson'],
   correct:1,
   why:'Son los mismos usuarios medidos dos veces: cada quien es su propio control. Es un diseño pareado; se analiza la diferencia de cada par (más potencia con menos muestra).',
-  src:'[Verificable] Anderson §10.3 · Field §9.4 (diseño pareado).'},
+  src:' Anderson §10.3 · Field §9.4 (diseño pareado).'},
 
  {area:'Operaciones',diff:2,limit:70,title:'Dos centros de fulfillment',
   context:'Ya despachan pedidos desde dos centros con equipos y procesos DISTINTOS. Un inversionista pregunta si uno es más eficiente. Midieron el tiempo de preparación por pedido en cada centro; miren los promedios con su margen de error.',
@@ -168,18 +168,18 @@ var Q=[
   opts:['t de muestras pareadas','t de muestras independientes','Wilcoxon de rangos con signo','Ninguna: basta comparar los promedios'],
   correct:1,
   why:'Dos grupos formados por pedidos y equipos distintos: muestras independientes. Como las barras se traslapan, hace falta la prueba para saber si la diferencia supera al ruido.',
-  src:'[Verificable] Anderson §10.2 · Field §9.5 (muestras independientes).'},
+  src:' Anderson §10.2 · Field §9.5 (muestras independientes).'},
 
  {area:'Herramientas',diff:2,limit:75,title:'La salida de SPSS: ¿qué fila creo?',
   context:'Evalúan una herramienta interna que promete acelerar el trabajo del equipo (325 h vs 286 h por proyecto). Corrieron la prueba t y lo primero que aparece es la prueba de Levene, que decide qué fila de resultados es la válida.',
   hint:'Levene con Sig. mayor que 0.05 significa que las varianzas se parecen (varianzas iguales).',
   chart:{type:'spss',headers:['','F (Levene)','Sig.','t','gl','Sig. bilat.'],rows:[['Var. iguales','0.011','0.917','2.27','22','0.034'],['No iguales (Welch)','','','2.27','21.8','0.034']],hl:[0]},
-  tags:['Levene Sig = 0.917','[Verificable] caso de la herramienta'],
+  tags:['Levene Sig = 0.917',' caso de la herramienta'],
   q:'Con Levene Sig = 0.917, ¿qué fila deben leer?',
   opts:['La de "no se asumen varianzas iguales" (Welch)','La de "se asumen varianzas iguales"','El promedio de las dos filas','Da igual: siempre es la de arriba'],
   correct:1,
   why:'Levene Sig = 0.917 (> 0.05) indica varianzas parecidas: se lee la fila de "varianzas iguales". Si Levene fuera significativo (< 0.05), irían a la de Welch.',
-  src:'[Verificable] Caso software (Anderson–Field); regla de Levene.'},
+  src:' Caso software (Anderson–Field); regla de Levene.'},
 
  {area:'Herramientas',diff:3,limit:80,title:'¿Compramos la herramienta para todos?',
   context:'Misma herramienta. La prueba dio t(22) = 2.27 y Sig. bilateral = 0.034. Ahora toca decidir si la compran para todo el equipo: son licencias, un gasto recurrente que sale de la caja.',
@@ -190,7 +190,7 @@ var Q=[
   opts:['Hay 3.4% de probabilidad de que sean iguales; mejor no comprar','La diferencia es real (p < 0.05) y grande: conviene adoptarla','No se puede concluir nada con estos datos'],
   correct:1,
   why:'p = 0.034 < 0.05: se rechaza H₀, la diferencia es real, y el efecto es grande (d ≈ 0.93). El valor-p NO es la probabilidad de que H₀ sea cierta. Decisión: adoptar.',
-  src:'[Verificable] Caso software (Anderson–Field).'},
+  src:' Caso software (Anderson–Field).'},
 
  {area:'Producto',diff:3,limit:80,title:'El feature que "ahorra tiempo"',
   context:'Un feature nuevo supuestamente le ahorra tiempo al usuario en un flujo clave. En la prueba, la diferencia de medias fue 3.5 min a favor, pero el intervalo de confianza de esa diferencia salió ancho. Lanzarlo a todos cuesta ingeniería y riesgo de romper cosas.',
@@ -201,7 +201,7 @@ var Q=[
   opts:['Sí: en promedio ahorra 3.5 min','No: el intervalo incluye el 0, no es concluyente; junten más evidencia','Sí, porque el límite superior llega a 9 min'],
   correct:1,
   why:'El IC de la diferencia incluye el 0: los datos son compatibles con no ahorrar nada (o incluso perder tiempo). No hay base para una inversión grande; conviene más evidencia.',
-  src:'[Interpretación] IC que incluye el 0 (Anderson §10.2); datos ilustrativos.'},
+  src:' IC que incluye el 0 (Anderson §10.2); datos ilustrativos.'},
 
  {area:'Ventas',diff:3,limit:85,title:'Un guion de ventas más rápido',
   context:'Escribieron un nuevo guion de ventas esperando que cierre MÁS rápido (no solo "distinto": tienen una dirección esperada). SPSS reporta Sig. bilateral = 0.08, y la diferencia observada va justo en el sentido que esperaban.',
@@ -212,7 +212,7 @@ var Q=[
   opts:['0.08 → no se rechaza','0.04 → se rechaza (el nuevo cierra más rápido)','0.16 → no se rechaza','No se puede pasar de dos colas a una'],
   correct:1,
   why:'Como la hipótesis es direccional y la diferencia va en el sentido esperado, el valor-p de una cola = 0.08 ÷ 2 = 0.04 < 0.05: se rechaza H₀. Ojo: esto se decide ANTES de ver los datos.',
-  src:'[Interpretación] Regla una/dos colas (Field, cap. 9); datos ilustrativos.'},
+  src:' Regla una/dos colas (Field, cap. 9); datos ilustrativos.'},
 
  {area:'Soporte',diff:4,limit:90,title:'Dos equipos de soporte',
   context:'Dos equipos de soporte resuelven tickets. Quieren saber si difiere su tasa de error al resolver: 14% vs 9% (con n = 250 y 300 tickets). La prueba de dos proporciones da z = 1.85, valor-p = 0.064. La política interna fija α = 0.05.',
@@ -223,7 +223,7 @@ var Q=[
   opts:['Sí, porque 14% es claramente mayor que 9%','No: p = 0.064 > 0.05, la evidencia es insuficiente a ese α','Sí, siempre que la muestra sea grande'],
   correct:1,
   why:'A α = 0.05, p = 0.064 no alcanza: no se rechaza H₀. La conclusión depende del α: a α = 0.10 sí se rechazaría. Ver 14 > 9 no basta; hay que contrastar con el ruido.',
-  src:'[Verificable] Anderson §10.4 (dos proporciones, proporción combinada p̄).'},
+  src:' Anderson §10.4 (dos proporciones, proporción combinada p̄).'},
 
  {area:'Finanzas',diff:4,limit:90,title:'Significativo… pero ¿importa?',
   context:'Con su base ya grande (5,000 usuarios por segmento) comparan el ticket promedio de dos segmentos. La diferencia es de $1.20 y sale p < 0.001. Un asesor propone reestructurar TODA la operación comercial alrededor de ese hallazgo.',
@@ -234,18 +234,18 @@ var Q=[
   opts:['Sí: p < 0.001 es contundente','No: es real pero el efecto es ínfimo (d = 0.05); no justifica la inversión','Sí, porque la muestra es enorme'],
   correct:1,
   why:'Con muestras enormes, diferencias triviales salen "significativas". El tamaño del efecto (d = 0.05) y el IC muestran que $1.20 no mueve el negocio. Significativo ≠ importante.',
-  src:'[Interpretación] Tamaño del efecto (Field, cap. 9); datos ilustrativos.'},
+  src:' Tamaño del efecto (Field, cap. 9); datos ilustrativos.'},
 
  {area:'Dirección',diff:5,limit:110,title:'El mismo dato, dos veredictos',
   context:'Decisión final, la más cara. Un mismo experimento se analizó de dos formas. Tratado como grupos DISTINTOS: no significativo. Tratado como los MISMOS sujetos (que es el diseño real del experimento): significativo. El pareo era lo correcto.',
   hint:'El diseño real manda. Si midieron a los mismos sujetos, ¿cuál de los dos análisis es el válido?',
   chart:{type:'spss',headers:['Análisis','dif.','t','Sig.'],rows:[['Independientes (mal)','−7','−1.68','0.107'],['Pareadas (diseño real)','−7','−2.47','0.031']],hl:[1]},
-  tags:['mismos números','[Verificable] Field §9.6'],
+  tags:['mismos números',' Field §9.6'],
   q:'Si el diseño real es pareado, ¿cuál es la decisión correcta?',
   opts:['Seguir el análisis independiente: no hay diferencia','Seguir el análisis pareado: la diferencia es real; actúen','Promediar ambos resultados','Repetir todo desde cero'],
   correct:1,
   why:'El diseño correcto manda. Al ser los mismos sujetos, el análisis pareado es el válido (p = 0.031): la diferencia es real. Leer mal el diseño te haría descartar un efecto verdadero — el error más caro.',
-  src:'[Verificable] Field §9.6 (mismos datos, dos diseños).'},
+  src:' Field §9.6 (mismos datos, dos diseños).'},
 ];
 
 

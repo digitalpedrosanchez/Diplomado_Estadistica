@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="esalas@eduardosalas.com">
+<title>Tres ventanas, una decisión</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
+:root{
+  --ink:#1B2631;--muted:#566573;--line:#dfe4ea;--panel:#ffffff;--bg:#f6f7f9;
+  --red:#C0392B;--red-soft:#F2D7D5;--amber:#E67E22;--amber-soft:#FAE5D3;
+  --green:#27AE60;--green-soft:#D5F5E3;--blue:#2980B9;--blue-soft:#D6EAF8;
+  --purple:#8E44AD;--purple-soft:#E8DAEF;--teal:#1ABC9C;--teal-soft:#D1F2EB;--gray-soft:#D5D8DC;
+  --dfont:'Fraunces',Georgia,serif;--bfont:'Source Sans 3',system-ui,Segoe UI,sans-serif;--mfont:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--bfont);font-size:clamp(13px,1.05vw,17px);line-height:1.35}
+.wrap{max-width:1320px;margin:0 auto;padding:clamp(8px,1.3vh,20px) clamp(14px,2vw,32px);min-height:100vh;display:flex;flex-direction:column;gap:clamp(6px,1.1vh,14px)}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.eyebrow{font-family:var(--mfont);font-size:.78em;letter-spacing:.08em;text-transform:uppercase;color:var(--purple);font-weight:600}
+h1{font-family:var(--dfont);font-weight:700;font-size:clamp(24px,2.5vw,40px);margin:.1em 0 0;line-height:1.1}
+.sub{color:var(--muted);margin:.25em 0 0}
+.pick{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pick span{font-size:.85em;color:var(--muted);margin-right:4px}
+.pick button{font-family:var(--mfont);font-weight:600;font-size:.95em;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:.35em .8em;cursor:pointer}
+.pick button:hover{border-color:var(--blue)}
+.pick button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.case{font-size:.9em;color:var(--muted);margin-top:2px}
+.case b{color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1vw,16px)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(8px,1.2vh,14px) clamp(10px,1vw,16px);display:flex;flex-direction:column;gap:6px;border-top:5px solid var(--c)}
+.card h2{margin:0;font-size:1.1em;display:flex;align-items:baseline;gap:8px}
+.card h2 .n{font-family:var(--mfont);color:#fff;background:var(--c);border-radius:6px;padding:0 .45em;font-size:.85em}
+.rule{font-family:var(--mfont);font-size:.9em;background:var(--soft);border-radius:6px;padding:.3em .55em;display:inline-block}
+.card svg{width:100%;height:auto;display:block}
+.calc{font-family:var(--mfont);font-size:.88em;line-height:1.45}
+.calc .ok{color:var(--green);font-weight:600}.calc .no{color:var(--red);font-weight:600}
+.what{font-size:.88em;color:var(--muted);margin-top:auto}
+.verdict{border-radius:10px;padding:.55em 1em;font-weight:700;font-size:1.08em;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.verdict.rej{background:var(--green-soft);color:#1e7e45}
+.verdict.keep{background:var(--amber-soft);color:#a0520f}
+.verdict small{font-weight:400;color:var(--ink);font-size:.85em}
+.bottom{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(8px,1vw,16px)}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:.9em}
+th,td{padding:.32em .55em;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--blue-soft);font-weight:700;font-size:.92em}
+td{font-family:var(--mfont);font-size:.92em}
+td:first-child,td:last-child{font-family:var(--bfont);font-weight:600}
+tr.row{cursor:pointer}tr.row:hover td{background:#f3f6f9}
+tr.row.on td{background:var(--purple-soft)}
+.y{color:var(--green);font-weight:700}.n{color:var(--amber);font-weight:700}
+.care{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:10px;padding:.55em .9em;font-size:.9em}
+.care h3{margin:0 0 .3em;font-size:1em;color:var(--amber)}
+.care ul{margin:0;padding-left:1.1em}.care li{margin:.15em 0}
+.phrase{font-family:var(--dfont);font-size:1.05em;background:var(--ink);color:#fff;border-radius:10px;padding:.4em 1em;text-align:center}
+footer{font-size:.72em;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:900px){.cards,.bottom{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <div class="eyebrow">Tema 5 · Idea 3 · Interpreta</div>
+    <h1>Tres ventanas, una decisión</h1>
+    <p class="sub">La t, el valor p y el intervalo de confianza salen de los mismos dos números: <b>la diferencia</b> y <b>su error estándar</b>. Con una sola decides; las tres siempre coinciden.</p>
+  </div>
+  <div>
+    <div class="pick" id="pick"><span>Ejercicio:</span></div>
+    <div class="case" id="case"></div>
+  </div>
+</header>
+
+<section class="cards">
+  <article class="card" style="--c:var(--blue);--soft:var(--blue-soft)">
+    <h2><span class="n">1</span>La t contra el valor crítico</h2>
+    <span class="rule">Rechaza si |t| &gt; t crítico</span>
+    <svg id="g1" viewBox="0 0 400 136" role="img" aria-label="Campana t con zonas de rechazo"></svg>
+    <div class="calc" id="c1"></div>
+    <div class="what">¿Cuántos errores estándar separan la diferencia del 0? Es el motor: de aquí salen las otras dos.</div>
+  </article>
+  <article class="card" style="--c:var(--purple);--soft:var(--purple-soft)">
+    <h2><span class="n">2</span>El valor p (Sig. bilateral)</h2>
+    <span class="rule">Rechaza si p &lt; α = 0.05</span>
+    <svg id="g2" viewBox="0 0 400 136" role="img" aria-label="Área de las colas más allá de la t observada"></svg>
+    <div class="calc" id="c2"></div>
+    <div class="what">Es el área de las colas más allá de la t observada: qué tan raro sería este resultado si no hubiera diferencia.</div>
+  </article>
+  <article class="card" style="--c:var(--teal);--soft:var(--teal-soft)">
+    <h2><span class="n">3</span>El IC 95 % contra el 0</h2>
+    <span class="rule">Rechaza si el IC no incluye el 0</span>
+    <svg id="g3" viewBox="0 0 400 136" role="img" aria-label="Intervalo de la diferencia frente al cero"></svg>
+    <div class="calc" id="c3"></div>
+    <div class="what">Además de decidir, dimensiona: de qué tamaño puede ser la diferencia real.</div>
+  </article>
+</section>
+
+<div class="verdict" id="verdict"></div>
+
+<section class="bottom">
+  <table>
+    <thead><tr><th>Ejercicio</th><th>|t| vs t crítico</th><th>p vs .05</th><th>IC 95 %</th><th>¿Incluye 0?</th><th>Decisión</th></tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+  <div class="care">
+    <h3>Coinciden si no se mezclan criterios</h3>
+    <ul>
+      <li><b>Mismas colas:</b> a una cola, p = Sig. ÷ 2 y el IC equivalente es el de <b>90 %</b>, no el de 95 %.</li>
+      <li><b>Mismo α:</b> con α = .01 el IC equivalente es el de 99 %.</li>
+      <li><b>Misma fila de SPSS:</b> la que indica Levene (iguales o Welch) para t, p e IC.</li>
+      <li>La cola se decide <b>antes</b> de ver los datos, nunca después.</li>
+    </ul>
+  </div>
+</section>
+
+<div class="phrase">«La t, el valor p y el intervalo son tres ventanas a la misma evidencia: con una decides; con el intervalo, además, dimensionas.»</div>
+
+<footer>
+  <span>Cifras de la salida de SPSS 25 (dos colas, α = .05; fila de varianzas iguales en E1 y E4, según Levene). t crítico calculado con la distribución t para los gl de cada ejercicio.</span>
+  <span>V1 · Mtro. Eduardo Salas García · esalas@eduardosalas.com · 24-sep-2026</span>
+</footer>
+</div>
+
+<script>
+const E={
+ E1:{n:"E1 · Software",dis:"independientes",d:39.00,se:17.164534,gl:22,t:2.272,p:.033,tc:2.074,lo:3.40,hi:74.60,u:"horas"},
+ E2:{n:"E2 · TV/Radio",dis:"pareadas",d:-1.20,se:.5089672,gl:14,t:-2.358,p:.033,tc:2.145,lo:-2.29,hi:-0.11,u:"puntos"},
+ E3:{n:"E3 · Métodos",dis:"pareadas",d:0.30,se:.1366260,gl:5,t:2.196,p:.080,tc:2.571,lo:-0.05,hi:0.65,u:"puntos"},
+ E4:{n:"E4 · Araña foto/real",dis:"independientes",d:-7.00,se:4.163319,gl:22,t:-1.681,p:.107,tc:2.074,lo:-15.63,hi:1.63,u:"puntos"},
+ E5:{n:"E5 · Araña (mismos sujetos)",dis:"pareadas",d:-7.00,se:2.8311043,gl:11,t:-2.473,p:.031,tc:2.201,lo:-13.23,hi:-0.77,u:"puntos"}
+};
+const f=(v,k=2)=>(v<0?"−":"")+Math.abs(v).toFixed(k);
+const fp=v=>v.toFixed(3).replace(/^0/,"");
+// densidad t (Lanczos para gamma)
+function lg(z){const g=7,c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<0.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lg(1-z);z-=1;let x=c[0];for(let i=1;i<g+2;i++)x+=c[i]/(z+i);const t=z+g+0.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x);}
+const pdf=(x,v)=>Math.exp(lg((v+1)/2)-lg(v/2)-0.5*Math.log(v*Math.PI)-((v+1)/2)*Math.log(1+x*x/v));
+const NS="http://www.w3.org/2000/svg";
+function el(tag,a,parent,txt){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;parent.appendChild(e);return e;}
+const X0=20,X1=380,YB=118,H=92,R=4.2;
+const sx=x=>X0+(x+R)/(2*R)*(X1-X0);
+function path(v,a,b){const top=pdf(0,v);let s=`M${sx(a)},${YB}`;for(let i=0;i<=80;i++){const x=a+(b-a)*i/80;s+=` L${sx(x).toFixed(1)},${(YB-pdf(x,v)/top*H).toFixed(1)}`;}return s+` L${sx(b)},${YB} Z`;}
+function bell(svg,k,mode){
+  svg.innerHTML="";const e=E[k],v=e.gl,tc=e.tc,ta=Math.abs(e.t);
+  if(mode==="t"){
+    el("path",{d:path(v,-R,-tc),fill:"#F2D7D5"},svg);el("path",{d:path(v,tc,R),fill:"#F2D7D5"},svg);
+  }else{
+    el("path",{d:path(v,-R,-ta),fill:"#E8DAEF"},svg);el("path",{d:path(v,ta,R),fill:"#E8DAEF"},svg);
+  }
+  el("path",{d:path(v,-R,R),fill:"none",stroke:"#1B2631","stroke-width":1.6},svg);
+  el("line",{x1:X0,x2:X1,y1:YB,y2:YB,stroke:"#566573"},svg);
+  el("text",{x:sx(0),y:YB+14,"text-anchor":"middle","font-size":11,fill:"#566573","font-family":"IBM Plex Mono,monospace"},svg,"0");
+  if(mode==="t"){
+    [-tc,tc].forEach(x=>{el("line",{x1:sx(x),x2:sx(x),y1:YB-H*0.55,y2:YB+4,stroke:"#C0392B","stroke-dasharray":"4 3","stroke-width":1.5},svg);
+      el("text",{x:sx(x),y:YB+14,"text-anchor":"middle","font-size":11,fill:"#C0392B","font-family":"IBM Plex Mono,monospace"},svg,f(x,3));});
+    el("text",{x:sx(-3.4),y:YB-40,"text-anchor":"middle","font-size":10.5,fill:"#C0392B"},svg,"rechazo");
+    el("text",{x:sx(3.4),y:YB-40,"text-anchor":"middle","font-size":10.5,fill:"#C0392B"},svg,"rechazo");
+  }else{
+    [-ta,ta].forEach(x=>el("text",{x:sx(x),y:YB+14,"text-anchor":"middle","font-size":11,fill:"#8E44AD","font-family":"IBM Plex Mono,monospace"},svg,f(x,3)));
+    
+  }
+  const xt=Math.max(-R+0.1,Math.min(R-0.1,e.t)),col=mode==="t"?"#2980B9":"#8E44AD";
+  el("line",{x1:sx(xt),x2:sx(xt),y1:YB-H-2,y2:YB,stroke:col,"stroke-width":3},svg);
+  if(mode==="t")el("text",{x:sx(xt)+(e.t>0?-4:4),y:YB-H+6,"text-anchor":e.t>0?"end":"start","font-size":12,"font-weight":700,fill:col,"font-family":"IBM Plex Mono,monospace"},svg,`t = ${f(e.t,3)}`);
+  el("text",{x:X0,y:14,"text-anchor":"start","font-size":10.5,fill:"#566573"},svg,`campana t · gl = ${e.gl}`);
+}
+function ic(svg,k){
+  svg.innerHTML="";const e=E[k];const lo=Math.min(e.lo,0),hi=Math.max(e.hi,0),pad=(hi-lo)*0.18||1;
+  const a=lo-pad,b=hi+pad,sc=x=>X0+(x-a)/(b-a)*(X1-X0);const y=74,rej=(e.lo>0||e.hi<0);
+  el("line",{x1:X0,x2:X1,y1:y+34,y2:y+34,stroke:"#dfe4ea"},svg);
+  el("line",{x1:sc(0),x2:sc(0),y1:18,y2:y+40,stroke:"#C0392B","stroke-width":2,"stroke-dasharray":"5 4"},svg);
+  el("text",{x:sc(0),y:14,"text-anchor":"middle","font-size":11,"font-weight":700,fill:"#C0392B"},svg,"0 = sin diferencia");
+  const c=rej?"#1ABC9C":"#E67E22";
+  el("rect",{x:sc(e.lo),y:y-9,width:sc(e.hi)-sc(e.lo),height:18,rx:9,fill:rej?"#D1F2EB":"#FAE5D3",stroke:c,"stroke-width":2},svg);
+  el("circle",{cx:sc(e.d),cy:y,r:6,fill:"#1B2631"},svg);
+  el("text",{x:sc(e.d),y:y-16,"text-anchor":"middle","font-size":11,fill:"#1B2631","font-family":"IBM Plex Mono,monospace"},svg,`dif = ${f(e.d)}`);
+  el("text",{x:sc(e.lo)+(Math.abs(sc(e.lo)-sc(0))<22?(e.lo<0?-10:12):0),y:y+28,"text-anchor":"middle","font-size":11,fill:c,"font-weight":600,"font-family":"IBM Plex Mono,monospace"},svg,f(e.lo));
+  el("text",{x:sc(e.hi)+(Math.abs(sc(e.hi)-sc(0))<22?(e.hi>0?10:-12):0),y:y+28,"text-anchor":"middle","font-size":11,fill:c,"font-weight":600,"font-family":"IBM Plex Mono,monospace"},svg,f(e.hi));
+  el("text",{x:X1,y:y+50,"text-anchor":"end","font-size":10.5,fill:"#566573"},svg,`diferencia de medias (${e.u})`);
+}
+function show(k){
+  const e=E[k],rej=Math.abs(e.t)>e.tc,m=e.tc*e.se;
+  document.querySelectorAll("#pick button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));
+  document.querySelectorAll("tr.row").forEach(r=>r.classList.toggle("on",r.dataset.k===k));
+  document.getElementById("case").innerHTML=`<b>${e.n}</b> · muestras ${e.dis} · gl = ${e.gl}`;
+  bell(document.getElementById("g1"),k,"t");bell(document.getElementById("g2"),k,"p");ic(document.getElementById("g3"),k);
+  const ok=b=>b?'<span class="ok">✓ se rechaza</span>':'<span class="no">✗ no se rechaza</span>';
+  document.getElementById("c1").innerHTML=`t = dif ÷ EE = ${f(e.d)} ÷ ${e.se.toPrecision(5)} = ${f(e.t,3)}<br>|${f(Math.abs(e.t),3)}| ${rej?">":"<"} ${e.tc.toFixed(3)} → ${ok(rej)}`;
+  document.getElementById("c2").innerHTML=`área morada (dos colas) = p = ${fp(e.p)}<br>${fp(e.p)} ${e.p<.05?"<":">"} 0.05 → ${ok(e.p<.05)}`;
+  document.getElementById("c3").innerHTML=`margen = ${e.tc.toFixed(3)} × ${e.se.toPrecision(5)} = ${m.toFixed(2)}<br>IC = ${f(e.d)} ± ${m.toFixed(2)} = ${f(e.lo)} a ${f(e.hi)} → ${ok(e.lo>0||e.hi<0)}`;
+  const v=document.getElementById("verdict");v.className="verdict "+(rej?"rej":"keep");
+  v.innerHTML=rej?`Las tres coinciden: se rechaza H₀. <small>t(${e.gl}) = ${f(e.t,3)}, p = ${fp(e.p)}, IC 95 % [${f(e.lo)}, ${f(e.hi)}]. La distancia al 0 (|dif| = ${Math.abs(e.d).toFixed(2)}) es mayor que el margen (${m.toFixed(2)}).</small>`
+    :`Las tres coinciden: no se rechaza H₀. <small>t(${e.gl}) = ${f(e.t,3)}, p = ${fp(e.p)}, IC 95 % [${f(e.lo)}, ${f(e.hi)}]. El margen (${m.toFixed(2)}) alcanza al 0 (|dif| = ${Math.abs(e.d).toFixed(2)}). No significa «son iguales»: es inconcluso.</small>`;
+}
+const pick=document.getElementById("pick"),tb=document.getElementById("tb");
+Object.keys(E).forEach(k=>{
+  const e=E[k],b=document.createElement("button");b.textContent=k;b.dataset.k=k;b.onclick=()=>show(k);pick.appendChild(b);
+  const rej=Math.abs(e.t)>e.tc,inc=!(e.lo>0||e.hi<0),tr=document.createElement("tr");tr.className="row";tr.dataset.k=k;tr.onclick=()=>show(k);
+  tr.innerHTML=`<td>${e.n.split(" · ")[0]} · ${e.dis}</td><td>${Math.abs(e.t).toFixed(3)} ${rej?">":"<"} ${e.tc.toFixed(3)}</td><td>${fp(e.p)} ${e.p<.05?"<":">"} .05</td><td>${f(e.lo)} a ${f(e.hi)}</td><td class="${inc?"n":"y"}">${inc?"Sí":"No"}</td><td class="${rej?"y":"n"}">${rej?"Rechaza":"No rechaza"}</td>`;
+  tb.appendChild(tr);
+});
+document.addEventListener("keydown",ev=>{const ks=Object.keys(E),i=ks.indexOf(document.querySelector("#pick .on").dataset.k);
+  if(ev.key==="ArrowRight")show(ks[(i+1)%5]);if(ev.key==="ArrowLeft")show(ks[(i+4)%5]);if(/^[1-5]$/.test(ev.key))show("E"+ev.key);});
+show("E1");
+</script>
+</body>
+</html>
