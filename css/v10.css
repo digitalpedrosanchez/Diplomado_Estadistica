@@ -1,0 +1,6 @@
+/* Versión 10: tablas que no parten las palabras y rúbrica con desplazamiento horizontal */
+.tabla-desliza td,.tabla-desliza th{overflow-wrap:normal;word-break:normal;hyphens:auto}
+.tabla-desliza table.rub{min-width:900px}
+.tabla-desliza table.spss td{white-space:nowrap}
+.v-tit{margin:16px 0 8px}
+.v-tit .small{color:var(--muted,#566573)}
